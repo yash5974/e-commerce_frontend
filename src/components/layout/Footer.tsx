@@ -1,6 +1,5 @@
-import { Heart } from "lucide-react";
+import { Globe, Heart } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
@@ -10,7 +9,7 @@ export default function Footer() {
     <footer className="border-t bg-muted/30">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
         {/* Top */}
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-3 md:justify-items-center md:text-center">
           {/* Brand */}
           <div>
             <Link to="/" className="text-xl font-bold">
@@ -23,40 +22,17 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Company */}
+          {/* Explore */}
           <div>
-            <h3 className="mb-4 font-semibold">Company</h3>
+            <h3 className="mb-4 font-semibold">Explore</h3>
 
             <div className="flex flex-col gap-2 text-sm">
               <Link to="/about" className="hover:text-primary">
                 About
               </Link>
 
-              <Link to="/contact" className="hover:text-primary">
-                Contact
-              </Link>
-
-              <Link to="/careers" className="hover:text-primary">
-                Careers
-              </Link>
-            </div>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h3 className="mb-4 font-semibold">Resources</h3>
-
-            <div className="flex flex-col gap-2 text-sm">
-              <Link to="/blog" className="hover:text-primary">
-                Blog
-              </Link>
-
               <Link to="/faq" className="hover:text-primary">
                 FAQ
-              </Link>
-
-              <Link to="/support" className="hover:text-primary">
-                Support
               </Link>
             </div>
           </div>
@@ -67,7 +43,7 @@ export default function Footer() {
 
             <div className="flex gap-3">
               <a
-                href="#"
+                href="https://github.com/yash5974"
                 aria-label="GitHub"
                 className="rounded-lg border p-2 hover:bg-muted"
               >
@@ -75,15 +51,17 @@ export default function Footer() {
               </a>
 
               <a
-                href="#"
-                aria-label="Twitter"
+                href="https://yash-dev-portfolio-hbal.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Portfolio"
                 className="rounded-lg border p-2 hover:bg-muted"
               >
-                <FaXTwitter className="size-5" />
+                <Globe className="size-5" />
               </a>
 
               <a
-                href="#"
+                href="https://www.linkedin.com/in/yash-patel-6b6539284/"
                 aria-label="LinkedIn"
                 className="rounded-lg border p-2 hover:bg-muted"
               >

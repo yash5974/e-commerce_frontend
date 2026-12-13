@@ -38,6 +38,7 @@ import Unauthorized from "@/pages/Unauthorized";
 import AdminRoute from "./AdminRoute";
 import GuestRoute from "./GuestRoute";
 import ProtectedRoute from "./ProtectedRoute";
+import FAQ from "@/pages/FAQ";
 
 const AppRouter = createBrowserRouter([
   /**
@@ -93,6 +94,10 @@ const AppRouter = createBrowserRouter([
           {
             path: "/new-password",
             element: <NewPasswordPage />,
+          },
+          {
+            path: "/faq",
+            element: <FAQ />,
           },
         ],
       },

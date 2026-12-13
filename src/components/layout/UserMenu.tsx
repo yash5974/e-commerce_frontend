@@ -1,6 +1,6 @@
 import { LogOut } from "lucide-react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/ui/avatar";
+import { Avatar, AvatarFallback } from "@/ui/avatar";
 
 import { useLogout } from "@/features/auth";
 import {
@@ -9,31 +9,26 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/ui/dropdown-menu";
+import { useCurrentUser } from "@/features/profile";
+import { useEffect } from "react";
 
 export default function UserMenu() {
   const { logout, isLoading } = useLogout();
+  const { user, fetchCurrentUser } = useCurrentUser();
+
+  useEffect(() => {
+    fetchCurrentUser();
+  }, []);
 
   const handleLogout = async () => {
     await logout();
   };
 
-  const profileImage = "Y";
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
         <Avatar className="cursor-pointer">
-          <AvatarFallback>Y</AvatarFallback>
-        </Avatar>
-        <Avatar className="cursor-pointer">
-          <AvatarImage src={profileImage} alt="Profile" />
-          <AvatarFallback>
-            <img
-              src="/images/profile-placeholder.png"
-              alt="Profile placeholder"
-              className="size-full object-cover"
-            />
-          </AvatarFallback>
+          <AvatarFallback>{user?.name.charAt(0) ?? "U"}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
 

@@ -95,27 +95,6 @@ export default function Header({ variant = "PUBLIC" }: HeaderProps) {
                 variant="ghost"
                 size="icon"
                 className="relative shrink-0"
-                aria-label="Notifications"
-              >
-                <Bell className="size-5" />
-
-                <span
-                  className="
-                    absolute
-                    right-1.5
-                    top-1.5
-                    size-2
-                    rounded-full
-                    bg-red-500
-                  "
-                />
-              </Button>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="relative shrink-0"
                 aria-label="Shopping cart"
               >
                 <Link to="/cart">

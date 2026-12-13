@@ -2,101 +2,105 @@ import { motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   BadgeCheck,
-  Box,
+  Code2,
   CreditCard,
-  Headphones,
-  Heart,
-  RefreshCcw,
+  Database,
+  Gauge,
+  Layers3,
+  Server,
   ShieldCheck,
-  ShoppingBag,
-  Sparkles,
-  Truck,
+  Workflow,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const values = [
   {
-    icon: Sparkles,
-    title: "Curated Products",
+    icon: Layers3,
+    title: "Maintainable Architecture",
     description:
-      "We focus on products that offer real value, practical quality, and a great everyday shopping experience.",
+      "Organize the application into reusable components, structured modules, and clearly separated responsibilities to keep the codebase easier to maintain and extend.",
   },
   {
     icon: ShieldCheck,
-    title: "Secure Shopping",
+    title: "Security by Design",
     description:
-      "Your account, orders, and payments are protected with modern security practices throughout your journey.",
+      "Apply JWT-based authentication, role-based access control, protected routes, and server-side authorization to protect application resources.",
   },
   {
-    icon: Heart,
-    title: "Customer First",
+    icon: Gauge,
+    title: "Performance & Efficiency",
     description:
-      "From discovering a product to completing an order, every part of the experience is designed around you.",
+      "Improve application performance through efficient database queries, indexing, caching strategies, and controlled data fetching.",
   },
 ];
 
 const benefits = [
   {
-    icon: ShoppingBag,
-    title: "Easy Shopping",
+    icon: Code2,
+    title: "Frontend Engineering",
     description:
-      "Browse products, explore details, manage your cart, and place orders without unnecessary complexity.",
+      "Build reusable React components, manage application state with Redux Toolkit, and handle server data with structured asynchronous workflows.",
+  },
+  {
+    icon: Server,
+    title: "Backend API Development",
+    description:
+      "Develop RESTful APIs with Node.js, Express, and TypeScript, following consistent response structures, centralized error handling, and validation.",
+  },
+  {
+    icon: Database,
+    title: "Database Design & Optimization",
+    description:
+      "Model application data with MongoDB and Mongoose, define appropriate indexes, and optimize queries for common application workflows.",
   },
   {
     icon: CreditCard,
-    title: "Flexible Payments",
+    title: "Payment Integration",
     description:
-      "Choose from supported payment methods and enjoy a clear, reliable checkout experience.",
-  },
-  {
-    icon: Truck,
-    title: "Order Tracking",
-    description:
-      "Keep track of your orders and stay informed as your purchase moves through its journey.",
-  },
-  {
-    icon: Headphones,
-    title: "Helpful Support",
-    description:
-      "We believe great shopping does not end at checkout. We're here to make the experience smoother.",
+      "Integrate Stripe and Razorpay payment workflows with server-side amount validation, webhook verification, and idempotent payment processing.",
   },
 ];
 
 const journey = [
   {
     number: "01",
-    icon: ShoppingBag,
-    title: "Discover",
+    icon: Layers3,
+    title: "Architecture & Data Modeling",
     description:
-      "Explore products, categories, and details to find something that fits your needs.",
+      "Define application modules, API responsibilities, MongoDB schemas, relationships, and indexes before implementing core workflows.",
   },
   {
     number: "02",
-    icon: Box,
-    title: "Add to Cart",
+    icon: Code2,
+    title: "Frontend & Backend Development",
     description:
-      "Choose what you love, adjust quantities, and keep everything organized in your cart.",
+      "Develop React interfaces and integrate them with structured Express APIs for authentication, products, cart, orders, and administration.",
   },
   {
     number: "03",
     icon: CreditCard,
-    title: "Checkout",
+    title: "Integration & Workflows",
     description:
-      "Create your order and complete payment through a secure and straightforward process.",
+      "Connect payment providers, validate payment events through webhooks, and coordinate order and payment state transitions.",
   },
   {
     number: "04",
-    icon: Truck,
-    title: "Enjoy Your Order",
+    icon: Gauge,
+    title: "Optimization & Reliability",
     description:
-      "Follow your order status and look forward to receiving the products you selected.",
+      "Improve query performance, handle asynchronous operations, prevent duplicate processing, and account for failures across critical workflows.",
   },
 ];
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
 };
+
 const staggerContainer: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
@@ -118,25 +122,29 @@ export default function AboutPage() {
               variants={fadeUp}
               className="mb-5 inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 text-sm font-medium"
             >
-              <Sparkles className="size-4" />
-              <span>Shopping made simple</span>
+              <Code2 className="size-4" />
+              <span>MERN Stack Engineering Project</span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
               className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
             >
-              A better way to
-              <span className="block text-muted-foreground">shop online.</span>
+              Engineering a
+              <span className="block text-muted-foreground">
+                scalable e-commerce platform.
+              </span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg"
             >
-              We built this store with one simple idea: online shopping should
-              feel easy, trustworthy, and enjoyable. Discover products you love,
-              checkout securely, and manage your orders with confidence.
+              A full-stack e-commerce application built with MongoDB,
+              Express.js, React, and Node.js. The project focuses on
+              maintainable architecture, secure authentication, efficient data
+              management, payment integrations, and reliable application
+              workflows.
             </motion.p>
 
             <motion.div
@@ -147,15 +155,15 @@ export default function AboutPage() {
                 to="/products"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
-                Explore Products
+                Explore the Application
                 <ArrowRight className="size-4" />
               </Link>
 
               <Link
-                to="/contact"
+                to="/faq"
                 className="inline-flex items-center justify-center rounded-md border bg-background px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
               >
-                Get in Touch
+                Discuss the Project
               </Link>
             </motion.div>
           </motion.div>
@@ -171,9 +179,7 @@ export default function AboutPage() {
 
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
-                  animate={{
-                    y: [0, -10, 0],
-                  }}
+                  animate={{ y: [0, -10, 0] }}
                   transition={{
                     duration: 4,
                     repeat: Infinity,
@@ -181,23 +187,23 @@ export default function AboutPage() {
                   }}
                   className="flex size-32 items-center justify-center rounded-3xl border bg-background shadow-lg sm:size-40"
                 >
-                  <ShoppingBag className="size-16 sm:size-20" />
+                  <Code2 className="size-16 sm:size-20" />
                 </motion.div>
               </div>
 
               <div className="absolute left-6 top-6 rounded-xl border bg-background/90 p-3 shadow-sm backdrop-blur">
-                <ShieldCheck className="size-5" />
+                <Database className="size-5" />
               </div>
 
               <div className="absolute bottom-6 right-6 rounded-xl border bg-background/90 p-3 shadow-sm backdrop-blur">
-                <CreditCard className="size-5" />
+                <ShieldCheck className="size-5" />
               </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Story */}
+      {/* Project Overview */}
       <section className="border-b">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
@@ -208,11 +214,11 @@ export default function AboutPage() {
               variants={fadeUp}
             >
               <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Our story
+                Project Overview
               </p>
 
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                Built around a better shopping experience.
+                Built with a focus on full-stack engineering.
               </h2>
             </motion.div>
 
@@ -224,24 +230,29 @@ export default function AboutPage() {
               className="space-y-5 text-muted-foreground"
             >
               <motion.p variants={fadeUp} className="leading-7">
-                Shopping online should not feel complicated. From the moment you
-                discover a product to the moment you receive your order, every
-                step should be clear and predictable.
+                This project demonstrates the development of a full-stack
+                e-commerce application, covering both the customer-facing
+                interface and administrative functionality. It brings together
+                frontend development, backend API engineering, database
+                management, authentication, and third-party integrations.
               </motion.p>
 
               <motion.p variants={fadeUp} className="leading-7">
-                That's why our platform brings products, cart management,
-                orders, and secure payments together in one simple experience.
-                We focus on making the important things easy while keeping the
-                details that matter close at hand.
+                The frontend is developed with React and TypeScript, while the
+                backend uses Node.js, Express, and MongoDB. Application
+                workflows include product management, cart operations, order
+                processing, payment handling, and role-based administrative
+                access.
               </motion.p>
 
               <motion.p variants={fadeUp} className="leading-7">
-                Whether you're making your first purchase or coming back for
-                something you already love, our goal remains the same:
+                The primary engineering focus is to build an application that is
+                structured, maintainable, and prepared to handle common failure
+                scenarios.
                 <span className="font-medium text-foreground">
                   {" "}
-                  make every interaction feel effortless.
+                  Each major feature is designed around clear responsibilities,
+                  data consistency, and predictable application behavior.
                 </span>
               </motion.p>
             </motion.div>
@@ -249,7 +260,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Engineering Principles */}
       <section className="bg-muted/30">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <motion.div
@@ -260,16 +271,16 @@ export default function AboutPage() {
             className="mx-auto max-w-2xl text-center"
           >
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              What we believe
+              Engineering Principles
             </p>
 
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Simple principles. Better experiences.
+              Practical engineering. Maintainable solutions.
             </h2>
 
             <p className="mt-4 text-muted-foreground">
-              Everything we build starts with making online shopping more
-              useful, transparent, and enjoyable.
+              The development approach prioritizes clear architecture,
+              application security, and efficient data processing.
             </p>
           </motion.div>
 
@@ -307,7 +318,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Technical Areas */}
       <section className="border-b">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -318,17 +329,18 @@ export default function AboutPage() {
               variants={fadeUp}
             >
               <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Why shop with us
+                Technical Implementation
               </p>
 
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                Everything you need for a smoother journey.
+                Core engineering areas of the application.
               </h2>
 
               <p className="mt-5 leading-7 text-muted-foreground">
-                We keep the shopping experience focused on the things that
-                matter: finding the right products, paying securely, and staying
-                in control of your orders.
+                The application combines frontend and backend technologies to
+                support its core business workflows, with an emphasis on
+                structured APIs, consistent data handling, and secure
+                integrations.
               </p>
             </motion.div>
 
@@ -363,7 +375,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Journey */}
+      {/* Development Workflow */}
       <section className="bg-muted/30">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <motion.div
@@ -374,16 +386,16 @@ export default function AboutPage() {
             className="mx-auto max-w-2xl text-center"
           >
             <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              How it works
+              Development Workflow
             </p>
 
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              From discovery to delivery.
+              From architecture to implementation.
             </h2>
 
             <p className="mt-4 text-muted-foreground">
-              A straightforward shopping journey designed to keep you in
-              control.
+              A structured approach to developing, integrating, and improving
+              application features.
             </p>
           </motion.div>
 
@@ -425,7 +437,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Trust */}
+      {/* Security & Reliability */}
       <section className="border-b">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <motion.div
@@ -440,31 +452,41 @@ export default function AboutPage() {
             </div>
 
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
-              Shop with confidence.
+              Security, consistency, and reliability.
             </h2>
 
             <p className="mt-5 leading-7 text-muted-foreground">
-              Your shopping experience is supported by protected accounts,
-              authenticated access, secure payment processing, order management,
-              and clear payment status updates. We aim to give you confidence at
-              every important step.
+              Critical application workflows require more than successful API
+              responses. Authentication and authorization, payment verification,
+              idempotent processing, database consistency, and centralized error
+              handling are important parts of the implementation. The goal is to
+              make application behavior predictable while accounting for
+              failures across the request and payment lifecycle.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
-                Secure accounts
+                JWT Authentication
               </span>
 
               <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
-                Protected payments
+                Role-Based Access
               </span>
 
               <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
-                Order management
+                Payment Webhooks
               </span>
 
               <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
-                Reliable checkout
+                Idempotent Workflows
+              </span>
+
+              <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
+                Database Indexing
+              </span>
+
+              <span className="rounded-full border bg-muted/50 px-4 py-2 text-sm">
+                Error Handling
               </span>
             </div>
           </motion.div>
@@ -481,15 +503,16 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="rounded-3xl border bg-muted/30 px-6 py-14 text-center sm:px-10"
           >
-            <RefreshCcw className="mx-auto size-7" />
+            <Workflow className="mx-auto size-7" />
 
             <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to find something you love?
+              Explore the application in action.
             </h2>
 
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Explore our collection and experience a simpler way to shop
-              online.
+              Explore the application workflows and see how frontend
+              functionality, backend APIs, database operations, and payment
+              integrations work together.
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -497,7 +520,7 @@ export default function AboutPage() {
                 to="/products"
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
-                Start Shopping
+                Explore the Application
                 <ArrowRight className="size-4" />
               </Link>
 
